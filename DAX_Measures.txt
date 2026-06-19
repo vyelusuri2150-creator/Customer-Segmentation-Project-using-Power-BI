@@ -1,0 +1,33 @@
+Age Group =
+SWITCH(
+TRUE(),
+Mall_Customers[Age] < 25, "Young",
+Mall_Customers[Age] < 40, "Adult",
+Mall_Customers[Age] < 60, "Middle Age",
+"Senior"
+)
+
+Income Group =
+SWITCH(
+TRUE(),
+Mall_Customers[Annual Income (k$)] < 40, "Low Income",
+Mall_Customers[Annual Income (k$)] < 70, "Medium Income",
+"High Income"
+)
+
+Spending Group =
+SWITCH(
+TRUE(),
+Mall_Customers[Spending Score (1-100)] < 40, "Low Spender",
+Mall_Customers[Spending Score (1-100)] < 70, "Medium Spender",
+"High Spender"
+)
+
+Total Customers =
+COUNT(Mall_Customers[CustomerID])
+
+Avg Income =
+AVERAGE(Mall_Customers[Annual Income (k$)])
+
+Avg Spending =
+AVERAGE(Mall_Customers[Spending Score (1-100)])
